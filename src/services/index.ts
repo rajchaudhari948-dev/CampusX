@@ -1,0 +1,7 @@
+export { aiCampusService } from './aiCampus.service'
+export { analyticsService } from './analytics.service'
+export { assistantService } from './assistant.service'
+export { authService } from './auth.service'
+export { campusMapService } from './campusMap.service'
+export { complaintsService } from './complaints.service'
+export { opportunitiesService } from './opportunities.service'

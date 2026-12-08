@@ -1,0 +1,25 @@
+@theme {
+  --color-ivory: #F4F0E8;
+  --color-forest: #173B32;
+  --color-lime: #D7FF64;
+  --color-charcoal: #171916;
+  --color-soft-grey: #D9D9D2;
+
+  --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --radius-none: 0px;
+  --radius-sharp: 2px;
+}
+
+:root {
+  --cx-ivory: #F4F0E8;
+  --cx-forest: #173B32;
+  --cx-lime: #D7FF64;
+  --cx-charcoal: #171916;
+  --cx-soft-grey: #D9D9D2;
+
+  --cx-font-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --cx-font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
