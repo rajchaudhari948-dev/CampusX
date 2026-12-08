@@ -30,12 +30,13 @@ export const SupabaseSetupGuide = memo(function SupabaseSetupGuide({
 
       <ol className="list-decimal space-y-1.5 pl-4 font-mono text-[11px] leading-relaxed text-charcoal/90">
         <li>
-          Copy <code>.env.example</code> to <code>.env.local</code> and add{' '}
-          <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code>.
+          Configure <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> (or{' '}
+          <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>) in <code>.env.local</code> for local dev or
+          in your hosting provider&apos;s Production environment variables.
         </li>
         <li>
-          Run <code>supabase/migrations/001_auth_profiles.sql</code> in your Supabase SQL Editor
-          to provision <code>public.profiles</code>, signup triggers, and RLS policies.
+          Run <code>supabase/setup_all.sql</code> in your Supabase SQL Editor to provision{' '}
+          <code>public.profiles</code>, signup triggers, and RLS policies.
         </li>
         {context === 'admin' ? (
           <li>
@@ -43,7 +44,10 @@ export const SupabaseSetupGuide = memo(function SupabaseSetupGuide({
             <code>update public.profiles set role = &apos;admin&apos; where email = &apos;...&apos;;</code>
           </li>
         ) : (
-          <li>Restart the Vite dev server after updating <code>.env.local</code>.</li>
+          <li>
+            Restart the Vite dev server locally, or trigger a fresh production redeploy (Vite
+            inlines <code>VITE_*</code> variables at build time).
+          </li>
         )}
       </ol>
 

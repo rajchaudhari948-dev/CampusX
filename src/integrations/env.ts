@@ -8,18 +8,50 @@ interface AppEnvConfig {
   readonly isAiProxyConfigured: boolean
 }
 
+function cleanEnvValue(raw: string | undefined): string {
+  if (typeof raw !== 'string') return ''
+  const trimmed = raw.trim()
+  if (
+    trimmed.length >= 2 &&
+    ((trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+      (trimmed.startsWith("'") && trimmed.endsWith("'")))
+  ) {
+    return trimmed.slice(1, -1).trim()
+  }
+  return trimmed
+}
+
+function normalizeSupabaseUrl(raw: string | undefined): string {
+  const cleaned = cleanEnvValue(raw).replace(/\/+$/, '')
+  if (!cleaned) return ''
+  try {
+    const parsed = new URL(cleaned)
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.origin
+    }
+    return ''
+  } catch {
+    return ''
+  }
+}
+
 function parseCoordinate(raw: string | undefined, fallback: number): number {
-  if (!raw) return fallback
-  const parsed = Number.parseFloat(raw)
+  const cleaned = cleanEnvValue(raw)
+  if (!cleaned) return fallback
+  const parsed = Number.parseFloat(cleaned)
   return Number.isFinite(parsed) ? parsed : fallback
 }
 
-const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL ?? '').trim()
-const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY ?? '').trim()
-const aiProxyUrl = (import.meta.env.VITE_AI_PROXY_URL ?? '').trim()
+// Keep static import.meta.env.VITE_* accesses so Vite inlines them at build time
+const supabaseUrl = normalizeSupabaseUrl(import.meta.env.VITE_SUPABASE_URL)
+const supabaseAnonKey =
+  cleanEnvValue(import.meta.env.VITE_SUPABASE_ANON_KEY) ||
+  cleanEnvValue(import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY) ||
+  cleanEnvValue(import.meta.env.VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY)
+const aiProxyUrl = cleanEnvValue(import.meta.env.VITE_AI_PROXY_URL)
 
 export const env: AppEnvConfig = {
-  appName: (import.meta.env.VITE_APP_NAME ?? 'CAMPUSX').trim() || 'CAMPUSX',
+  appName: cleanEnvValue(import.meta.env.VITE_APP_NAME) || 'CAMPUSX',
   supabaseUrl,
   supabaseAnonKey,
   aiProxyUrl,

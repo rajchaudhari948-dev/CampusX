@@ -69,14 +69,22 @@ export function getSupabaseClient(): SupabaseClient<Database> | null {
   }
 
   if (!clientInstance) {
-    clientInstance = createClient<Database>(env.supabaseUrl, env.supabaseAnonKey, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true,
-        storage: sessionAwareStorage,
-      },
-    })
+    try {
+      clientInstance = createClient<Database>(env.supabaseUrl, env.supabaseAnonKey, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true,
+          storage: sessionAwareStorage,
+        },
+      })
+    } catch (err) {
+      console.error(
+        '[CAMPUSX] Failed to initialize Supabase client:',
+        err instanceof Error ? err.message : 'Invalid Supabase configuration.',
+      )
+      return null
+    }
   }
 
   return clientInstance
